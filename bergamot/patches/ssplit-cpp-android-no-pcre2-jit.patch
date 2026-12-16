@@ -1,0 +1,15 @@
+diff --git a/cmake/FindPCRE2.cmake b/cmake/FindPCRE2.cmake
+index 8ea55cb..627006d 100644
+--- a/cmake/FindPCRE2.cmake
++++ b/cmake/FindPCRE2.cmake
+@@ -29,7 +29,9 @@ if(SSPLIT_USE_INTERNAL_PCRE2)
+   endif()
+ 
+   # Set configure options for internal pcre2 depeding on compiler
+-  if(CMAKE_CXX_COMPILER MATCHES "/em\\+\\+(-[a-zA-Z0-9.])?$")
++  if(CMAKE_CXX_COMPILER MATCHES "/em\\+\\+(-[a-zA-Z0-9.])?$" OR ANDROID)
++    # Doodle Magic AI: no JIT on Android either (smaller, no W+X pages);
++    # ssplit checks PCRE2_CONFIG_JIT and falls back to the interpreter.
+     # jit compilation isn't supported by wasm
+     set(PCRE2_JIT_OPTION  "-DPCRE2_SUPPORT_JIT=OFF")
+   else()

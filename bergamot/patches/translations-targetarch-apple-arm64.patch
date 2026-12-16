@@ -1,0 +1,24 @@
+diff --git a/inference/marian-fork/cmake/TargetArch.cmake b/inference/marian-fork/cmake/TargetArch.cmake
+index f653e3e..2ba08b3 100644
+--- a/inference/marian-fork/cmake/TargetArch.cmake
++++ b/inference/marian-fork/cmake/TargetArch.cmake
+@@ -79,6 +79,8 @@ function(target_architecture output_var)
+                 set(osx_arch_i386 TRUE)
+             elseif("${osx_arch}" STREQUAL "x86_64")
+                 set(osx_arch_x86_64 TRUE)
++            elseif("${osx_arch}" STREQUAL "arm64")
++                set(osx_arch_arm64 TRUE)
+             elseif("${osx_arch}" STREQUAL "ppc64" AND ppc_support)
+                 set(osx_arch_ppc64 TRUE)
+             else()
+@@ -91,6 +93,10 @@ function(target_architecture output_var)
+             list(APPEND ARCH ppc)
+         endif()
+ 
++        if(osx_arch_arm64)
++            list(APPEND ARCH armv8)
++        endif()
++
+         if(osx_arch_i386)
+             list(APPEND ARCH i386)
+         endif()

@@ -17,3 +17,7 @@ Public assets for the Doodle Magic AI app including optimized AI models.
 - **Components**: unet/model.ort (823MB), text_encoder/model.ort (118MB), vae_decoder/model.ort (48MB)
 - **Resolution**: 512x512
 - **License**: CreativeML Open RAIL-M
+
+## Open-source licences
+
+The app's Settings › Open-source licences screen lists the components it uses. Full licence texts are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Our build fixes to the on-device translation engine (mozilla/translations) are in [bergamot/patches/](bergamot/patches/).
